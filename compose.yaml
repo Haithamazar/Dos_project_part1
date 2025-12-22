@@ -1,0 +1,47 @@
+services:
+  js-catalog-service:
+    build:
+      context: ./src/catalog-service
+      dockerfile: Dockerfile
+    working_dir: /app
+    restart: unless-stopped
+    init: true
+    # env_file: ./.env  # Uncomment if .env file exists
+    ports:
+      - "3000:3000"  # Exposed in Dockerfile, adjust if needed
+    networks:
+      - appnet
+    # Add depends_on if this service needs to wait for others
+
+  js-client-service:
+    build:
+      context: ./src/client-service
+      dockerfile: Dockerfile
+    working_dir: /app
+    restart: unless-stopped
+    init: true
+    # env_file: ./.env  # Uncomment if .env file exists
+    ports:
+      - "3001:3000"  # Exposed in Dockerfile, mapped to 3001 for client access
+    networks:
+      - appnet
+    # Add depends_on if this service needs to wait for others
+
+  js-order-service:
+    build:
+      context: ./src/order-service
+      dockerfile: Dockerfile
+    working_dir: /app
+    restart: unless-stopped
+    init: true
+    # env_file: ./.env  # Uncomment if .env file exists
+    ports:
+      - "3002:3000"  # Exposed in Dockerfile, mapped to 3002 for order service
+    networks:
+      - appnet
+    # Add depends_on if this service needs to wait for others
+
+# Shared network for inter-service communication
+networks:
+  appnet:
+    driver: bridge
